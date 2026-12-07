@@ -13,19 +13,29 @@ import { isBirthdayUnlocked } from "./birthday";
 // Passcode is integrated inside Blossom.
 // All other sections remain unchanged.
 
-const sections = [Blossom, Wishes, Flame, Cake, Memories, Lamp, Letter, Finale];
+// Keep CSS class names stable when production builds minify component names.
+const sections = [
+  { id: "blossom", Component: Blossom },
+  { id: "wishes", Component: Wishes },
+  { id: "flame", Component: Flame },
+  { id: "cake", Component: Cake },
+  { id: "memories", Component: Memories },
+  { id: "lamp", Component: Lamp },
+  { id: "letter", Component: Letter },
+  { id: "finale", Component: Finale },
+];
 
 // ==========================================
 // CHAPTER COMPONENT
 // ==========================================
 
-function Chapter({ Component, index, advance, replay }) {
+function Chapter({ id, Component, index, advance, replay }) {
   const next = useCallback(() => advance(index + 1), [advance, index]);
 
   return (
     <section
       id={`chapter-${index}`}
-      className={`page page-${Component.name.toLowerCase()}`}
+      className={`page page-${id}`}
     >
       <div className="content">
         <Component next={next} replay={replay} />
@@ -135,9 +145,10 @@ export default function App() {
 
       {/* Render unlocked sections */}
 
-      {sections.slice(0, unlocked + 1).map((Component, index) => (
+      {sections.slice(0, unlocked + 1).map(({ id, Component }, index) => (
         <Chapter
-          key={index}
+          key={id}
+          id={id}
           Component={Component}
           index={index}
           advance={advance}
