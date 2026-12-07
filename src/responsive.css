@@ -1,0 +1,195 @@
+/* Loaded last so every chapter shares the same device constraints. */
+:root {
+    --screen-height: 100svh;
+    --screen-gutter: clamp(16px, 4vw, 60px);
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+html {
+    scroll-padding-top: var(--safe-top);
+    -webkit-text-size-adjust: 100%;
+}
+
+body, #root, main {
+    min-width: 0;
+    width: 100%;
+}
+
+main .page {
+    min-width: 0;
+    min-height: var(--screen-height);
+    padding: max(var(--pad), var(--safe-top))
+        max(var(--screen-gutter), env(safe-area-inset-right, 0px))
+        calc(44px + var(--safe-bottom))
+        max(var(--screen-gutter), env(safe-area-inset-left, 0px));
+}
+
+main .page > .content,
+.bf-content,
+.fw-content,
+.birthday-letter-intro,
+.birthday-opened-letter {
+    min-width: 0;
+    max-width: 100%;
+}
+
+main .page :is(h1, h2, p, small),
+.bf-signature,
+.birthday-handwritten-line {
+    overflow-wrap: anywhere;
+}
+
+main .page button {
+    max-width: 100%;
+}
+
+main .page :is(.next, .wish-next, .photo-nav button,
+    .bf-replay-button, .birthday-letter-replay, .birthday-letter-next,
+    .memories-nav button, .pc-birthday-next) {
+    min-height: 44px;
+    white-space: normal;
+    line-height: 1.4;
+}
+
+main .page > .chapter {
+    bottom: calc(10px + var(--safe-bottom));
+}
+
+/* These scenes provide their own padding, instead of nesting two gutters. */
+main .page:is(.page-wishes, .page-memories, .page-blossom) {
+    padding: 0;
+}
+
+main .page-wishes .wish-scene,
+main .page-memories .memories-inner {
+    padding-top: max(24px, var(--safe-top));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+    padding-bottom: calc(48px + var(--safe-bottom));
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+}
+
+/* Fixed cinematic opening: allow the embedded login to scroll when needed. */
+main .eb-passcode-layer {
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
+}
+
+main .eb-passcode-layer .pc-scene {
+    min-height: 100%;
+    grid-template: auto / minmax(0, 1fr);
+    padding: max(20px, var(--safe-top))
+        max(20px, env(safe-area-inset-right, 0px))
+        calc(44px + var(--safe-bottom))
+        max(20px, env(safe-area-inset-left, 0px));
+}
+
+main .eb-passcode-layer .pc-inner {
+    min-width: 0;
+    max-width: 100%;
+    margin-block: auto;
+}
+
+/* Include the countdown in layout so it cannot fall below the viewport. */
+main .page-blossom .eb-birthday-countdown {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin-top: clamp(16px, 4svh, 36px);
+}
+
+main .page-blossom .eb-message {
+    padding-block: 24px;
+}
+
+main .page-blossom .eb-birthday-countdown-values {
+    gap: clamp(12px, 3vw, 28px);
+}
+
+/* Let long letters and the final message grow with text size and content. */
+main .page-letter .birthday-letter-page,
+main .page-finale .bf-finale {
+    min-height: 0;
+    padding: clamp(16px, 3svh, 28px) 0;
+}
+
+main .page-letter .birthday-paper-wrapper {
+    width: calc(100% - 16px);
+}
+
+main .page-letter .birthday-torn-paper {
+    padding-inline: clamp(20px, 5vw, 30px);
+}
+
+main .page-finale .bf-divider {
+    max-width: 100%;
+}
+
+@media (max-width: 600px) {
+    main .page {
+        --screen-gutter: 20px;
+    }
+
+    main .page :is(.bf-eyebrow, .bf-signature, .lamp-scene small) {
+        white-space: normal;
+    }
+
+    main .page-finale .bf-main-butterfly {
+        width: min(200px, 65vw);
+        height: auto;
+        aspect-ratio: 230 / 210;
+    }
+
+    main .page-letter .birthday-envelope-container {
+        max-width: 90%;
+    }
+
+    main .page-cake .real-cake-stage {
+        width: min(100%, 53svh, 520px);
+        height: auto;
+        aspect-ratio: 1;
+    }
+}
+
+@media (max-height: 540px) {
+    /* Natural page scrolling keeps controls reachable in landscape and zoom. */
+    html {
+        scroll-snap-type: none;
+    }
+
+    main .page {
+        --pad: 16px;
+    }
+
+    main .page-blossom .eb-message h1 {
+        font-size: clamp(28px, 7svh, 44px);
+    }
+
+    main .page-blossom .eb-trigger {
+        top: max(12px, var(--safe-top));
+        right: max(20px, env(safe-area-inset-right, 0px));
+        width: clamp(48px, 15svh, 75px);
+    }
+
+    main .page-blossom .eb-birthday-countdown {
+        margin-top: 12px;
+    }
+
+    main .page-finale .bf-main-butterfly {
+        width: 145px;
+        height: auto;
+        aspect-ratio: 230 / 210;
+        margin-block: 12px;
+    }
+}
+
+@media (pointer: coarse) {
+    main .page :is(.photo-nav button, .memories-nav button, .pc-key) {
+        min-width: 44px;
+        min-height: 44px;
+    }
+}

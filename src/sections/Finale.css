@@ -1,0 +1,807 @@
+
+/* =========================================
+   FINAL PAGE - BUTTERFLY FAREWELL
+========================================= */
+
+.bf-finale {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 540px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    overflow: hidden;
+    padding: 28px 16px;
+    box-sizing: border-box;
+    color: #ffe4b7;
+    background: transparent;
+    font-family: "Bodoni Moda", Georgia, serif;
+}
+
+.bf-finale *,
+.bf-finale *::before,
+.bf-finale *::after {
+    box-sizing: border-box;
+}
+
+/* =========================================
+   BACKGROUND
+========================================= */
+
+.bf-night-sky {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bf-sky-star {
+    position: absolute;
+    color: #ffe4aa;
+    line-height: 1;
+    text-shadow: 0 0 8px #f5ce84;
+    animation: bf-twinkle 4s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.bf-background-glow {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        ellipse at 50% 55%,
+        rgba(105, 130, 183, 0.16),
+        transparent 68%
+    );
+    pointer-events: none;
+    z-index: 0;
+}
+
+.bf-ground-glow {
+    position: absolute;
+    bottom: -70px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    height: 160px;
+    background: rgba(175, 160, 220, 0.12);
+    border-radius: 50%;
+    filter: blur(45px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* =========================================
+   MAIN CONTENT
+========================================= */
+
+.bf-content {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    max-width: 540px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.bf-intro {
+    animation: bf-intro-reveal 1.5s ease both;
+}
+
+.bf-eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3.5px;
+    line-height: 1.8;
+    text-transform: uppercase;
+    color: #ddc49e;
+    margin-bottom: 15px;
+}
+
+.bf-finale .bf-heading {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(32px, 5.5vw, 48px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    letter-spacing: -0.8px;
+    color: #ffe4b7;
+    margin: 0 0 18px;
+    text-shadow: 0 0 30px rgba(240, 198, 120, 0.18);
+}
+
+.bf-finale .bf-description {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #ded5ce;
+    margin: 0;
+}
+
+/* =========================================
+   MAIN BUTTERFLY BUTTON
+========================================= */
+
+.bf-finale .bf-main-butterfly {
+    position: relative;
+    display: block;
+    width: 230px;
+    height: 210px;
+    margin: 22px auto 12px;
+    padding: 0;
+    border: none;
+    outline: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    animation: bf-float 4s ease-in-out infinite;
+    filter: drop-shadow(0 0 22px rgba(255, 207, 114, 0.42));
+}
+
+.bf-finale .bf-main-butterfly:hover {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    filter: drop-shadow(0 0 35px rgba(255, 207, 114, 0.65));
+}
+
+.bf-finale .bf-main-butterfly:focus-visible {
+    outline: 1px dashed #eac88d;
+    outline-offset: 10px;
+    border-radius: 50%;
+}
+
+.bf-main-butterfly:disabled {
+    cursor: default;
+}
+
+.bf-butterfly-svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    z-index: 2;
+}
+
+/* =========================================
+   WING FLAPPING
+========================================= */
+
+.bf-left-wing,
+.bf-right-wing {
+    transform-box: view-box;
+    transform-origin: 100px 100px;
+    animation: bf-wing-flap
+        var(--bf-flap-speed, 1.5s)
+        ease-in-out infinite;
+}
+
+@keyframes bf-wing-flap {
+    0%,
+    100% {
+        transform: scaleX(1);
+    }
+
+    25% {
+        transform: scaleX(0.75);
+    }
+
+    50% {
+        transform: scaleX(0.32);
+    }
+
+    75% {
+        transform: scaleX(0.75);
+    }
+}
+
+/* =========================================
+   BUTTERFLY GLOW AND HALO
+========================================= */
+
+.bf-butterfly-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 170px;
+    height: 170px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: radial-gradient(
+        circle,
+        rgba(255, 212, 125, 0.17),
+        rgba(123, 155, 224, 0.08) 45%,
+        transparent 72%
+    );
+    pointer-events: none;
+    animation: bf-glow-pulse 3s ease-in-out infinite;
+}
+
+.bf-halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(231, 195, 130, 0.25);
+    border-radius: 50%;
+    pointer-events: none;
+    transform: translate(-50%, -50%);
+    animation: bf-halo-pulse 3.5s ease-out infinite;
+}
+
+.bf-halo-two {
+    animation-delay: 1.75s;
+}
+
+.bf-orbit-sparkle {
+    position: absolute;
+    color: #ffe4aa;
+    font-size: 15px;
+    text-shadow: 0 0 12px #ffd17c;
+    pointer-events: none;
+    animation: bf-twinkle 2.5s ease-in-out infinite;
+}
+
+.bf-sparkle-one {
+    left: 8%;
+    top: 18%;
+}
+
+.bf-sparkle-two {
+    right: 5%;
+    top: 35%;
+    font-size: 22px;
+    animation-delay: 0.8s;
+}
+
+.bf-sparkle-three {
+    bottom: 12%;
+    left: 25%;
+    font-size: 10px;
+    animation-delay: 1.5s;
+}
+
+/* =========================================
+   TOUCH INSTRUCTION
+========================================= */
+
+.bf-touch-hint {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    font-weight: 400;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #e4c48c;
+    margin-top: 8px;
+    animation: bf-hint-pulse 2.5s ease-in-out infinite;
+    transition: opacity 0.4s ease;
+}
+
+.bf-hide-hint {
+    opacity: 0;
+    animation: none;
+}
+
+/* =========================================
+   BUTTERFLY RELEASE
+========================================= */
+
+.bf-finale .bf-main-butterfly.bf-releasing {
+    animation: bf-release 1.4s ease forwards;
+    pointer-events: none;
+}
+
+.bf-flying-layer {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.bf-flying-butterfly {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--bf-size);
+    height: var(--bf-size);
+    opacity: 0;
+    pointer-events: none;
+    filter: drop-shadow(0 0 7px rgba(255, 216, 137, 0.8));
+
+    animation: bf-fly
+        var(--bf-duration)
+        cubic-bezier(0.15, 0.65, 0.35, 1)
+        forwards;
+
+    animation-delay: var(--bf-delay);
+    will-change: transform, opacity;
+}
+
+.bf-flying-butterfly .bf-butterfly-svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* =========================================
+   FINAL FAREWELL SCREEN
+========================================= */
+
+.bf-ending {
+    padding: 8px 0;
+    animation: bf-ending-reveal 2.5s ease both;
+}
+
+.bf-ending .bf-eyebrow {
+    margin-bottom: 5px;
+}
+
+.bf-ending-butterfly {
+    position: relative;
+    width: 105px;
+    height: 95px;
+    margin: 4px auto 0;
+    filter: drop-shadow(0 0 18px rgba(255, 205, 124, 0.65));
+    animation: bf-float 4s ease-in-out infinite;
+}
+
+.bf-finale .bf-name {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(32px, 6.5vw, 52px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 1.2;
+    color: #ffe4ac;
+    letter-spacing: -0.5px;
+    margin: 10px 0 20px;
+    text-shadow:
+        0 0 15px rgba(255, 211, 123, 0.25),
+        0 0 40px rgba(255, 211, 123, 0.2);
+
+    animation: bf-text-reveal 1.8s ease 0.4s both;
+}
+
+.bf-finale .bf-farewell-message {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(20px, 3.5vw, 25px);
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #ffe8c4;
+    margin: 0;
+
+    animation: bf-text-reveal 1.8s ease 0.9s both;
+}
+
+/* =========================================
+   GOLDEN DIVIDER
+========================================= */
+
+.bf-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    margin: 22px auto;
+    color: #d8b87d;
+    font-size: 13px;
+
+    animation: bf-text-reveal 1.5s ease 1.2s both;
+}
+
+.bf-divider > span {
+    width: 45px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(216, 184, 125, 0.65)
+    );
+}
+
+.bf-divider > span:last-child {
+    transform: rotate(180deg);
+}
+
+.bf-divider > div {
+    letter-spacing: 5px;
+    white-space: nowrap;
+}
+
+/* =========================================
+   ENDING MESSAGE
+========================================= */
+
+.bf-finale .bf-ending-description {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 17px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.8;
+    color: #ded5ce;
+    margin: 0;
+
+    animation: bf-text-reveal 1.8s ease 1.5s both;
+}
+
+.bf-signature {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 14px;
+    font-style: italic;
+    font-weight: 400;
+    letter-spacing: 0.3px;
+    color: #c7b9aa;
+    margin-top: 22px;
+
+    animation: bf-text-reveal 1.8s ease 1.9s both;
+}
+
+/* =========================================
+   EXPERIENCE AGAIN BUTTON
+========================================= */
+
+.bf-finale .bf-replay-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    width: auto;
+    min-height: 44px;
+    margin: 25px auto 0;
+    padding: 11px 25px;
+    border: 1px solid rgba(217, 187, 135, 0.8);
+    border-radius: 30px;
+    background: rgba(228, 200, 152, 0.05);
+    color: #ffe3b9;
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: 15px;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.4;
+    cursor: pointer;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+
+    transition:
+        background 0.3s ease,
+        box-shadow 0.3s ease,
+        border-color 0.3s ease;
+
+    animation: bf-text-reveal 1.5s ease 2.3s both;
+}
+
+.bf-finale .bf-replay-button:hover {
+    background: rgba(228, 200, 152, 0.13);
+    border-color: #ffe3b9;
+    box-shadow: 0 0 25px rgba(217, 187, 135, 0.15);
+}
+
+.bf-finale .bf-replay-button:focus-visible {
+    outline: 2px solid #ffe3b9;
+    outline-offset: 4px;
+}
+
+.bf-replay-icon {
+    display: inline-block;
+    font-family: Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    transition: transform 0.6s ease;
+}
+
+.bf-replay-button:hover .bf-replay-icon {
+    transform: rotate(-360deg);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes bf-twinkle {
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.9;
+    }
+}
+
+@keyframes bf-float {
+    0%,
+    100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-15px) rotate(5deg);
+    }
+}
+
+@keyframes bf-glow-pulse {
+    0%,
+    100% {
+        opacity: 0.5;
+        transform: translate(-50%, -50%) scale(0.9);
+    }
+
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.15);
+    }
+}
+
+@keyframes bf-halo-pulse {
+    0% {
+        transform: translate(-50%, -50%) scale(0.6);
+        opacity: 0;
+    }
+
+    35% {
+        opacity: 0.7;
+    }
+
+    100% {
+        transform: translate(-50%, -50%) scale(1.35);
+        opacity: 0;
+    }
+}
+
+@keyframes bf-hint-pulse {
+    0%,
+    100% {
+        opacity: 0.45;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes bf-release {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+
+    35% {
+        transform: scale(1.15);
+        filter: brightness(1.7)
+            drop-shadow(0 0 35px #ffdc96);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-80px) scale(0.3);
+        filter: brightness(2);
+        opacity: 0;
+    }
+}
+
+@keyframes bf-fly {
+    0% {
+        opacity: 0;
+        transform:
+            translate(-50%, -50%)
+            rotate(0)
+            scale(0.2);
+    }
+
+    12% {
+        opacity: 1;
+    }
+
+    45% {
+        opacity: 1;
+        transform:
+            translate(
+                calc(var(--bf-x) * 0.45),
+                calc(var(--bf-y) * 0.4 - 20px)
+            )
+            rotate(calc(var(--bf-rotation) * -0.4))
+            scale(1);
+    }
+
+    70% {
+        opacity: 0.9;
+        transform:
+            translate(
+                calc(var(--bf-x) * 0.75),
+                calc(var(--bf-y) * 0.7 + 15px)
+            )
+            rotate(calc(var(--bf-rotation) * 0.5))
+            scale(0.8);
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--bf-x), var(--bf-y))
+            rotate(var(--bf-rotation))
+            scale(0.5);
+    }
+}
+
+@keyframes bf-intro-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes bf-ending-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+        filter: blur(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes bf-text-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+        filter: blur(3px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .bf-finale {
+        min-height: 500px;
+        padding: 22px 12px;
+    }
+
+    .bf-eyebrow {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+        margin-bottom: 12px;
+    }
+
+    .bf-finale .bf-heading {
+        font-size: 34px;
+        margin-bottom: 15px;
+    }
+
+    .bf-finale .bf-description {
+        font-size: 16px;
+    }
+
+    .bf-finale .bf-main-butterfly {
+        width: 200px;
+        height: 185px;
+        margin: 20px auto 10px;
+    }
+
+    .bf-halo {
+        width: 185px;
+        height: 185px;
+    }
+
+    .bf-touch-hint {
+        font-size: 9px;
+        letter-spacing: 2.5px;
+    }
+
+    .bf-ending-butterfly {
+        width: 90px;
+        height: 82px;
+    }
+
+    .bf-finale .bf-name {
+        font-size: 36px;
+        margin: 8px 0 17px;
+    }
+
+    .bf-finale .bf-farewell-message {
+        font-size: 21px;
+    }
+
+    .bf-divider {
+        margin: 18px auto;
+    }
+
+    .bf-finale .bf-ending-description {
+        font-size: 16px;
+    }
+
+    .bf-signature {
+        font-size: 13px;
+        margin-top: 18px;
+    }
+
+    .bf-finale .bf-replay-button {
+        margin-top: 20px;
+        padding: 10px 22px;
+        font-size: 14px;
+    }
+}
+
+/* Small mobile devices */
+
+@media (max-width: 360px) {
+    .bf-finale {
+        min-height: 470px;
+        padding: 18px 8px;
+    }
+
+    .bf-finale .bf-heading {
+        font-size: 29px;
+    }
+
+    .bf-finale .bf-name {
+        font-size: 30px;
+    }
+
+    .bf-finale .bf-main-butterfly {
+        width: 175px;
+        height: 165px;
+    }
+
+    .bf-finale .bf-farewell-message {
+        font-size: 19px;
+    }
+
+    .bf-eyebrow {
+        letter-spacing: 1.8px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .bf-finale *,
+    .bf-finale *::before,
+    .bf-finale *::after {
+        animation-duration: 0.01ms !important;
+        animation-delay: 0ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+    .bf-sky-star {
+        opacity: 0.6;
+    }
+
+    .bf-halo,
+    .bf-flying-layer {
+        display: none;
+    }
+}

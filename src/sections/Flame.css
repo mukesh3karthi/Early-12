@@ -1,0 +1,833 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Alex+Brush&family=DM+Sans:wght@400;500;600&display=swap');
+
+/* =========================================
+   MAKE A WISH - MAIN SCENE
+========================================= */
+
+.fw-scene {
+    position: relative;
+    width: 100%;
+    min-height: min(700px, 90svh);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 18px;
+    box-sizing: border-box;
+    color: #fff0e9;
+}
+
+.fw-content {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 850px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* =========================================
+   FLOATING STARS AND HEARTS
+========================================= */
+
+.fw-stars {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.fw-stars span {
+    position: absolute;
+    font-size: var(--star-size);
+    color: #e6bd83;
+    animation: fwTwinkle 3s ease-in-out infinite;
+    animation-delay: var(--star-delay);
+}
+
+.fw-stars span:nth-child(5n) {
+    color: #efb3ca;
+}
+
+@keyframes fwTwinkle {
+    0%, 100% {
+        opacity: .15;
+        transform: translateY(0) scale(.8);
+    }
+
+    50% {
+        opacity: .8;
+        transform: translateY(-12px) scale(1.15);
+    }
+}
+
+/* =========================================
+   HEADING
+========================================= */
+
+.fw-scene .fw-caption {
+    display: block;
+    color: #e6bd83;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 3px;
+    margin: 0 0 12px;
+    animation: fwReveal 1.2s ease both;
+}
+
+.fw-scene .fw-heading {
+    margin: 0;
+    padding: 0;
+    color: #fff0e9;
+    font-family: Georgia, serif;
+    font-size: clamp(44px, 6vw, 82px);
+    font-weight: 400;
+    line-height: 1.1;
+    animation: fwReveal 1.3s .2s ease both;
+}
+
+.fw-heading em {
+    color: #efb3ca;
+    font-weight: 400;
+}
+
+.fw-scene .fw-description {
+    margin: 16px 0 0;
+    color: #d9c8d6;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(12px, 1.5vw, 16px);
+    line-height: 1.6;
+    animation: fwReveal 1.3s .4s ease both;
+}
+
+/* =========================================
+   CANDLE STAGE
+========================================= */
+
+.fw-candle-stage {
+    position: relative;
+    width: min(100%, 420px);
+    height: clamp(210px, 34svh, 310px);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    animation: fwReveal 1.5s .5s ease both;
+}
+
+.fw-halo {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 230px;
+    height: 230px;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(
+        circle,
+        #f9c78424,
+        #efb3ca0c 45%,
+        transparent 72%
+    );
+    animation: fwHalo 3s ease-in-out infinite;
+    pointer-events: none;
+}
+
+.fw-orbit {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+.fw-orbit-one {
+    width: 210px;
+    height: 210px;
+    border: 1px solid #e6bd8330;
+}
+
+.fw-orbit-two {
+    width: 245px;
+    height: 245px;
+    border: 1px dashed #e6bd8320;
+    animation: fwOrbit 30s linear infinite;
+}
+
+@keyframes fwOrbit {
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+@keyframes fwHalo {
+    0%, 100% {
+        opacity: .65;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   DECORATIVE SPARKLES
+========================================= */
+
+.fw-decoration {
+    position: absolute;
+    pointer-events: none;
+    color: #e6bd83;
+    animation: fwTwinkle 2.5s ease-in-out infinite;
+}
+
+.fw-decoration-one {
+    top: 24%;
+    left: 23%;
+    font-size: 25px;
+}
+
+.fw-decoration-two {
+    top: 34%;
+    right: 19%;
+    font-size: 20px;
+    animation-delay: -.8s;
+}
+
+.fw-decoration-three {
+    bottom: 20%;
+    right: 23%;
+    color: #efb3ca;
+    font-size: 22px;
+    animation-delay: -1.5s;
+}
+
+/* =========================================
+   CANDLE BUTTON
+========================================= */
+
+.fw-scene .fw-candle-button {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 130px;
+    height: 210px;
+    margin: 0;
+    padding: 55px 0 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    cursor: pointer;
+    outline-offset: 6px;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.fw-candle-button:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.fw-candle-button:not(:disabled):hover .fw-flame-glow {
+    opacity: 1;
+    scale: 1.2;
+}
+
+/* =========================================
+   REALISTIC PINK CANDLE
+========================================= */
+
+.fw-candle {
+    position: relative;
+    width: 42px;
+    height: 115px;
+    flex-shrink: 0;
+    border-radius: 7px 7px 4px 4px;
+    background: linear-gradient(
+        90deg,
+        #a85e83,
+        #d992b1 22%,
+        #f6c8d8 48%,
+        #e6a6bf 70%,
+        #b46b91
+    );
+    box-shadow:
+        inset 0 -8px 15px #713c6025,
+        0 8px 25px #00000025,
+        0 0 35px #e9a4bc18;
+}
+
+.fw-candle-top {
+    position: absolute;
+    top: -4px;
+    left: 0;
+    width: 100%;
+    height: 11px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #e8a8c0,
+        #ffe0e8,
+        #d78daa
+    );
+}
+
+.fw-wick {
+    position: absolute;
+    z-index: 2;
+    top: -11px;
+    left: 50%;
+    width: 3px;
+    height: 13px;
+    border-radius: 4px;
+    transform: translateX(-50%);
+    background: #534039;
+}
+
+.fw-wax {
+    position: absolute;
+    top: 2px;
+    background: linear-gradient(
+        90deg,
+        #e8acc5,
+        #ffe0eb,
+        #e5a3bf
+    );
+    border-radius: 0 0 10px 10px;
+}
+
+.fw-wax-one {
+    left: 6px;
+    width: 7px;
+    height: 27px;
+}
+
+.fw-wax-two {
+    right: 7px;
+    width: 6px;
+    height: 17px;
+}
+
+.fw-candle-heart {
+    position: absolute;
+    top: 52%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 23px;
+    color: #fff1e7;
+    text-shadow: 0 0 12px #fff4e4;
+}
+
+.fw-candle-base {
+    width: 112px;
+    height: 13px;
+    border-radius: 50%;
+    background: linear-gradient(
+        90deg,
+        #72513c,
+        #d4ab73 25%,
+        #ffe2aa 50%,
+        #c49a65 75%,
+        #72513c
+    );
+    box-shadow: 0 8px 20px #00000035;
+}
+
+/* =========================================
+   GLOWING FLAME
+========================================= */
+
+.fw-flame-glow {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% - 5px);
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    background: radial-gradient(
+        circle,
+        #ffd38a55,
+        #ffb25a18 45%,
+        transparent 72%
+    );
+    pointer-events: none;
+    animation: fwHalo 2s ease-in-out infinite;
+    transition: opacity .8s, scale .4s;
+}
+
+.fw-flame {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    width: 28px;
+    height: 49px;
+    transform-origin: center bottom;
+    border-radius: 65% 35% 48% 48% / 78% 75% 25% 22%;
+    background: radial-gradient(
+        ellipse at 50% 80%,
+        #fffef2 5%,
+        #fff0a6 25%,
+        #ffc361 55%,
+        #f28a43 82%
+    );
+    box-shadow:
+        0 0 18px #ffd078,
+        0 0 35px #ffbb6266,
+        0 0 65px #ffc87344;
+    animation: fwFlicker .8s ease-in-out infinite alternate;
+}
+
+.fw-flame-inner {
+    position: absolute;
+    bottom: 3px;
+    left: 50%;
+    width: 11px;
+    height: 23px;
+    transform: translateX(-50%);
+    border-radius: 60% 40% 50% 50%;
+    background: linear-gradient(
+        #fffce5,
+        #fff6bd,
+        #e8d9ff
+    );
+}
+
+@keyframes fwFlicker {
+    0% {
+        transform: translateX(-50%) rotate(-5deg) scale(.94, 1.04);
+    }
+
+    100% {
+        transform: translateX(-50%) rotate(5deg) scale(1.05, .96);
+    }
+}
+
+/* =========================================
+   EXTINGUISH FLAME
+========================================= */
+
+.fw-completed .fw-flame {
+    animation: fwExtinguish .8s ease-out forwards;
+}
+
+.fw-completed .fw-flame-glow {
+    animation: none;
+    opacity: 0;
+}
+
+@keyframes fwExtinguish {
+    0% {
+        opacity: 1;
+        transform: translateX(-50%) scale(1);
+    }
+
+    30% {
+        opacity: .9;
+        transform: translateX(-50%) rotate(18deg) scale(1.3, .7);
+    }
+
+    100% {
+        opacity: 0;
+        transform: translateX(-50%) translateY(-12px) scale(0);
+    }
+}
+
+/* =========================================
+   CANDLE SMOKE
+========================================= */
+
+.fw-smoke {
+    position: absolute;
+    left: 50%;
+    bottom: 100%;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+}
+
+.fw-smoke span {
+    position: absolute;
+    bottom: 8px;
+    left: -8px;
+    width: 16px;
+    height: 28px;
+    border-radius: 50%;
+    background: #e5dce6;
+    filter: blur(7px);
+    opacity: 0;
+    animation: fwSmoke 2.2s .5s ease-out forwards;
+}
+
+.fw-smoke span:nth-child(2) {
+    animation-delay: .8s;
+}
+
+.fw-smoke span:nth-child(3) {
+    animation-delay: 1.1s;
+}
+
+@keyframes fwSmoke {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.3);
+    }
+
+    25% {
+        opacity: .5;
+    }
+
+    100% {
+        opacity: 0;
+        transform: translate(25px, -85px) scale(2);
+    }
+}
+
+/* =========================================
+   MAGICAL CELEBRATION
+========================================= */
+
+.fw-celebration {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+}
+
+.fw-celebration span {
+    position: absolute;
+    top: 40%;
+    left: 50%;
+    font-size: var(--particle-size);
+    color: #e6bd83;
+    opacity: 0;
+    text-shadow: 0 0 14px #f9d59c88;
+    animation: fwBurst 2.5s ease-out forwards;
+    animation-delay: var(--burst-delay);
+}
+
+.fw-celebration span:nth-child(3n) {
+    color: #f3b1cc;
+}
+
+@keyframes fwBurst {
+    0% {
+        opacity: 0;
+        transform: translate(0, 0) scale(.2);
+    }
+
+    15% {
+        opacity: 1;
+    }
+
+    70% {
+        opacity: .9;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate(var(--x), var(--y))
+            rotate(40deg)
+            scale(1.3);
+    }
+}
+
+/* =========================================
+   WISH MESSAGE
+========================================= */
+
+.fw-message-area {
+    width: 100%;
+    min-height: 105px;
+    display: grid;
+    place-items: center;
+}
+
+.fw-scene .fw-little-message {
+    color: #efb3ca;
+    font-family: Georgia, serif;
+    font-size: clamp(17px, 2vw, 24px);
+    margin: 0 0 16px;
+}
+
+.fw-hint {
+    color: #e6bd83;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 2px;
+    animation: fwHintPulse 2s ease-in-out infinite;
+}
+
+@keyframes fwHintPulse {
+    0%, 100% {
+        opacity: .55;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* =========================================
+   SUCCESS MESSAGE
+========================================= */
+
+.fw-success {
+    max-width: 680px;
+    animation: fwReveal 1.5s .8s ease both;
+}
+
+.fw-hearts {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    color: #efb3ca;
+    margin-bottom: 8px;
+}
+
+.fw-hearts span {
+    font-size: 19px;
+}
+
+.fw-hearts span:nth-child(2) {
+    font-size: 30px;
+    animation: fwHeartbeat 1.5s ease-in-out infinite;
+}
+
+@keyframes fwHeartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    25% {
+        transform: scale(1.2);
+    }
+
+    45% {
+        transform: scale(1);
+    }
+
+    65% {
+        transform: scale(1.12);
+    }
+}
+
+.fw-scene .fw-success h2 {
+    margin: 0 0 10px;
+    color: #f5c4d7;
+    font-family: 'Alex Brush', cursive;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.fw-scene .fw-success p {
+    max-width: 540px;
+    margin: 0 auto;
+    color: #d9c8d6;
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(12px, 1.4vw, 15px);
+    line-height: 1.7;
+}
+
+/* =========================================
+   MANUAL CONTINUE BUTTON
+========================================= */
+
+.fw-action {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 62px;
+    margin-top: 15px;
+}
+
+.fw-scene .fw-next {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 26px;
+    margin: 0;
+    border: 1px solid #d4aa85;
+    border-radius: 40px;
+    background: linear-gradient(
+        120deg,
+        #a36386,
+        #70415f
+    );
+    color: #fff0e9;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    box-shadow: 0 8px 28px #00000025;
+    animation: fwReveal 1s ease both;
+    transition: box-shadow .3s, scale .3s;
+}
+
+.fw-scene .fw-next:hover {
+    scale: 1.04;
+    box-shadow: 0 0 28px #efb3ca33;
+}
+
+.fw-scene .fw-next:active {
+    scale: .96;
+}
+
+.fw-arrow {
+    display: inline-block;
+    animation: fwArrow 1.5s ease-in-out infinite;
+}
+
+@keyframes fwArrow {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(3px);
+    }
+}
+
+/* =========================================
+   SMOOTH REVEAL
+========================================= */
+
+@keyframes fwReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+    .fw-scene {
+        min-height: min(680px, 90svh);
+        padding: 12px 8px;
+    }
+
+    .fw-scene .fw-caption {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+    }
+
+    .fw-scene .fw-heading {
+        font-size: clamp(38px, 10vw, 58px);
+    }
+
+    .fw-scene .fw-description {
+        max-width: 280px;
+        margin-top: 10px;
+    }
+
+    .fw-candle-stage {
+        height: 240px;
+    }
+
+    .fw-orbit-one {
+        width: 180px;
+        height: 180px;
+    }
+
+    .fw-orbit-two {
+        width: 210px;
+        height: 210px;
+    }
+
+    .fw-scene .fw-success h2 {
+        font-size: 34px;
+    }
+
+    .fw-scene .fw-success p {
+        max-width: 310px;
+        font-size: 12px;
+    }
+
+    .fw-hint {
+        font-size: 8px;
+        letter-spacing: 1.4px;
+    }
+
+    .fw-action {
+        margin-top: 10px;
+    }
+}
+
+/* =========================================
+   SMALL HEIGHT SCREENS
+========================================= */
+
+@media (max-height: 700px) {
+    .fw-scene {
+        padding: 8px;
+        min-height: 0;
+    }
+
+    .fw-candle-stage {
+        height: 205px;
+    }
+
+    .fw-scene .fw-candle-button {
+        scale: .85;
+    }
+
+    .fw-orbit-one {
+        width: 175px;
+        height: 175px;
+    }
+
+    .fw-orbit-two {
+        width: 195px;
+        height: 195px;
+    }
+
+    .fw-scene .fw-heading {
+        font-size: clamp(36px, 5vw, 60px);
+    }
+
+    .fw-scene .fw-success h2 {
+        font-size: 34px;
+    }
+
+    .fw-action {
+        margin-top: 8px;
+        min-height: 50px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .fw-scene *,
+    .fw-scene *::before,
+    .fw-scene *::after {
+        animation-duration: .01s !important;
+        animation-delay: 0s !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01s !important;
+    }
+}

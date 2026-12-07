@@ -1,0 +1,23 @@
+.page-cake{min-height:100svh;padding:clamp(12px,3svh,28px) 16px 38px;justify-content:center}
+.page-cake>.content{width:100%;max-width:100%;flex:none}
+.real-cake-scene{width:100%;display:flex;flex-direction:column;align-items:center;gap:clamp(4px,1svh,10px);text-align:center}
+.real-cake-scene h1{font-size:clamp(28px,min(6vw,7.5svh),72px);margin:0;line-height:1.12}
+.real-cake-scene h1 em{color:#b5788d}
+.real-cake-scene p{font-size:clamp(13px,2.3svh,18px);line-height:1.4;margin:0;min-height:2.8em;display:grid;place-items:center;max-width:none}
+.real-cake-stage{position:relative;width:min(100%,520px,58svh);height:clamp(120px,53svh,480px);flex:none;overflow:hidden;border:1px solid #c49b6080;border-radius:18px;background:#171827;box-shadow:0 12px 42px #0005;user-select:none;touch-action:pan-y}
+.cake-ready .real-cake-stage{cursor:crosshair;touch-action:none}
+.cake-photo{width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+.cake-part{position:absolute;top:10px;left:10px;background:#171827d9;color:#f5d7a2;border-radius:30px;padding:6px 10px;font:11px system-ui,sans-serif}
+.cake-progress{display:flex;gap:6px}.cake-progress span{width:24px;height:3px;border-radius:4px;background:#ffffff30}.cake-progress .active{background:#d8ae76}
+.cake-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.real-cake-scene .next{margin:0;padding:10px 24px;background:#89516b;color:white}.real-cake-scene .next:disabled{opacity:.65;cursor:wait}
+.cake-replay{background:transparent;color:#e6bd83;border:1px solid #c49b6080;border-radius:30px;padding:9px 16px;cursor:pointer}
+.cake-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}.cake-confetti i{position:absolute;top:-12px;width:6px;height:10px;animation:cakeFall 2.4s ease-out both}
+@keyframes cakeFall{to{transform:translate(var(--drift),480px) rotate(540deg);opacity:0}}
+.page-cake .chapter{bottom:12px}
+@media(max-height:540px){.page-cake{padding-block:10px 30px}.real-cake-stage{height:43svh}.real-cake-scene h1{font-size:clamp(24px,7svh,40px)}.real-cake-scene p{min-height:0}.real-cake-scene .next{padding:7px 20px}}
+@media(prefers-reduced-motion:reduce){.cake-confetti{display:none}}
+
+.page-cake .real-cake-stage{width:min(100%,520px,53svh);height:clamp(120px,53svh,480px)}
+.page-cake .real-cake-stage .cake-photo{display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;object-position:center;transform:none}
+@media(max-height:540px){.page-cake .real-cake-stage{height:43svh;width:min(100%,520px,43svh)}}

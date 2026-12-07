@@ -1,0 +1,852 @@
+
+/* =========================================
+   WISHES - FULL VIEWPORT
+========================================= */
+
+main .page.page-wishes {
+    position: relative;
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 100svh;
+    padding: 0;
+    margin: 0;
+    display: block;
+    overflow: hidden;
+
+    background: radial-gradient(
+        ellipse at center,
+        #343452,
+        #151727 75%
+    );
+
+    color: #f9e9e4;
+}
+
+main .page.page-wishes > .content {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    animation: none;
+    transform: none;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   MAIN SCENE
+========================================= */
+
+main .page-wishes .wish-scene {
+    position: relative;
+    isolation: isolate;
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    place-items: center;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 100svh;
+
+    padding: clamp(24px, 4svh, 40px)
+        clamp(20px, 4vw, 60px)
+        clamp(44px, 7svh, 65px);
+
+    overflow: hidden;
+}
+
+/* =========================================
+   GOLDEN FRAME
+========================================= */
+
+.wish-frame {
+    position: absolute;
+    inset: 14px 18px 34px;
+    border: 1px solid #e6bd8366;
+    border-radius: 12px;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* =========================================
+   CORNER ORNAMENTS
+========================================= */
+
+.wish-ornaments {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.wish-ornaments svg {
+    position: absolute;
+    width: clamp(20px, 3vw, 44px);
+    fill: none;
+    stroke: #c5a16d;
+    stroke-width: .8;
+    pointer-events: none;
+}
+
+.wish-ornaments circle {
+    fill: #c5a16d;
+}
+
+.wish-ornaments svg:nth-child(1) {
+    top: 4%;
+    left: 4%;
+}
+
+.wish-ornaments svg:nth-child(2) {
+    top: 4%;
+    right: 4%;
+}
+
+.wish-ornaments svg:nth-child(3) {
+    bottom: 7%;
+    left: 4%;
+}
+
+.wish-ornaments svg:nth-child(4) {
+    bottom: 7%;
+    right: 4%;
+}
+
+/* =========================================
+   GOLDEN PARTICLES
+========================================= */
+
+.wish-particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.wish-particles i {
+    position: absolute;
+    border-radius: 50%;
+    background: #e6bd83;
+    box-shadow: 0 0 8px #e6bd8344;
+    animation: wishSpark 5s ease-in-out infinite;
+}
+
+/* =========================================
+   CENTER CONTENT ALIGNMENT
+========================================= */
+
+main .page-wishes .wish-inner {
+    position: relative;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 1100px;
+
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+
+    text-align: center;
+    gap: clamp(8px, 1.6svh, 15px);
+}
+
+/* =========================================
+   CUTE CATS IMAGE
+========================================= */
+
+main .page-wishes .wish-cats {
+    position: relative;
+
+    width: clamp(100px, 20svh, 175px);
+    max-width: 100%;
+
+    flex: 0 0 auto;
+    margin: 0 auto 8px;
+    padding: 0;
+
+    isolation: isolate;
+    overflow: visible;
+}
+
+main .page-wishes .wish-cats img {
+    position: relative;
+    display: block;
+
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    aspect-ratio: 192 / 156;
+
+    object-fit: contain;
+    object-position: center;
+
+    margin: 0 auto;
+    padding: 0;
+    box-sizing: border-box;
+
+    border-radius: 20px;
+    border: 1px solid #e6bd8377;
+
+    background: #f7f7f7;
+
+    box-shadow:
+        0 8px 25px #00000026,
+        0 0 35px #edb4cd33;
+
+    user-select: none;
+    -webkit-user-drag: none;
+
+    animation: wishFloat 3.6s ease-in-out infinite;
+    will-change: transform;
+}
+
+/* Soft image glow */
+
+.wish-cats::before {
+    content: "";
+    position: absolute;
+    inset: -18px;
+    z-index: -1;
+
+    background: radial-gradient(
+        ellipse,
+        #edb4cd30,
+        transparent 72%
+    );
+
+    border-radius: 50%;
+    pointer-events: none;
+
+    animation: wishGlow 4s ease-in-out infinite;
+}
+
+/* =========================================
+   FLOATING HEARTS
+========================================= */
+
+.wish-hearts {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    pointer-events: none;
+    overflow: visible;
+}
+
+.wish-hearts span {
+    position: absolute;
+
+    bottom: 55%;
+    left: calc(12% + var(--i) * 24%);
+
+    color: #f1b9cc;
+    font-size: calc(12px + var(--i) * 2px);
+
+    opacity: 0;
+
+    text-shadow: 0 0 12px #f1b9cc66;
+
+    animation: wishHeart 3.8s ease-out infinite;
+    animation-delay: calc(var(--i) * .95s);
+
+    will-change: transform, opacity;
+}
+
+/* =========================================
+   SMALL CAPTION
+========================================= */
+
+main .page-wishes .wish-caption {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+
+    color: #e6bd83;
+    text-transform: uppercase;
+    text-align: center;
+    letter-spacing: 3px;
+
+    font:
+        500
+        clamp(9px, 1.5svh, 13px) / 1.4
+        'DM Sans',
+        sans-serif;
+}
+
+/* =========================================
+   MAIN HEADING
+========================================= */
+
+main .page-wishes .wish-heading {
+    display: block;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+    font:
+        500
+        clamp(30px, min(5.5vw, 8svh), 76px) / 1.15
+        'Bodoni Moda',
+        Georgia,
+        serif;
+
+    color: #f9e9e4;
+    text-align: center;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+    text-wrap: balance;
+
+    text-shadow: 0 3px 18px #00000020;
+}
+
+main .page-wishes .wish-heading em {
+    display: inline;
+    color: #f1b9cc;
+    font-weight: 500;
+    font-style: italic;
+    white-space: normal;
+}
+
+/* =========================================
+   GOLDEN DIVIDER
+========================================= */
+
+.wish-divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 9px;
+    width: clamp(100px, 20vw, 240px);
+
+    margin: 4px auto;
+    flex-shrink: 0;
+}
+
+.wish-divider::before,
+.wish-divider::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        #c5a16d
+    );
+}
+
+.wish-divider::after {
+    transform: rotate(180deg);
+}
+
+.wish-divider i {
+    width: 7px;
+    height: 7px;
+    flex-shrink: 0;
+
+    background: #c5a16d;
+    transform: rotate(45deg);
+
+    box-shadow: 0 0 10px #e6bd8340;
+}
+
+/* =========================================
+   BIRTHDAY MESSAGE
+========================================= */
+
+main .page-wishes .wish-message {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: clamp(8px, 1.8svh, 18px);
+
+    width: 100%;
+    min-width: 0;
+    max-width: 780px;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+    text-align: center;
+}
+
+main .page-wishes .wish-message p {
+    display: block;
+
+    width: 100%;
+    max-width: 780px;
+    min-width: 0;
+
+    margin: 0 auto;
+    padding: 0;
+
+    box-sizing: border-box;
+    text-align: center;
+
+    font:
+        500
+        clamp(15px, min(2vw, 2.8svh), 24px) / 1.5
+        'Bodoni Moda',
+        Georgia,
+        serif;
+
+    color: #f9e9e4;
+
+    white-space: normal;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
+}
+
+/* =========================================
+   CONTINUE BUTTON
+========================================= */
+
+main .page-wishes .wish-next {
+    position: relative;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: auto;
+    min-height: 44px;
+    max-width: 100%;
+
+    margin: clamp(6px, 1.5svh, 14px) auto 0;
+    padding: 10px 28px;
+
+    box-sizing: border-box;
+
+    border-radius: 40px;
+    border: 1px solid #e6bd8388;
+
+    background: linear-gradient(
+        135deg,
+        #a05c80,
+        #70415e
+    );
+
+    color: #fff6ee;
+
+    font-family: 'DM Sans', sans-serif;
+    font-size: clamp(14px, 1.3vw, 17px);
+    font-weight: 500;
+    line-height: 1.4;
+
+    white-space: nowrap;
+    cursor: pointer;
+
+    box-shadow: 0 6px 20px #00000026;
+
+    transition:
+        transform .3s ease,
+        box-shadow .3s ease,
+        background .3s ease;
+}
+
+main .page-wishes .wish-next:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 25px #00000033,
+        0 0 24px #e6bd8340;
+}
+
+main .page-wishes .wish-next:active {
+    transform: scale(.97);
+}
+
+main .page-wishes .wish-next:focus-visible {
+    outline: 2px solid #e6bd83;
+    outline-offset: 4px;
+}
+
+/* =========================================
+   PAGE NUMBER
+========================================= */
+
+main .page.page-wishes > .chapter {
+    position: absolute;
+    z-index: 5;
+
+    left: 50%;
+    bottom: 10px;
+
+    transform: translateX(-50%);
+
+    margin: 0;
+    padding: 0;
+
+    color: #e6bd83;
+    font-size: 11px;
+    letter-spacing: 3px;
+    white-space: nowrap;
+
+    pointer-events: none;
+}
+
+/* =========================================
+   CONTENT REVEAL ANIMATION
+========================================= */
+
+.wish-caption,
+.wish-heading,
+.wish-divider,
+.wish-message p,
+.wish-next {
+    opacity: 0;
+}
+
+.wish-visible .wish-caption,
+.wish-visible .wish-heading,
+.wish-visible .wish-divider,
+.wish-visible .wish-message p,
+.wish-visible .wish-next {
+    animation: wishReveal .85s
+        cubic-bezier(.22, 1, .36, 1) both;
+}
+
+.wish-visible .wish-caption {
+    animation-delay: .1s;
+}
+
+.wish-visible .wish-heading {
+    animation-delay: .25s;
+}
+
+.wish-visible .wish-divider {
+    animation-delay: .4s;
+}
+
+.wish-visible .wish-message p:nth-child(1) {
+    animation-delay: .6s;
+}
+
+.wish-visible .wish-message p:nth-child(2) {
+    animation-delay: .9s;
+}
+
+.wish-visible .wish-message p:nth-child(3) {
+    animation-delay: 1.2s;
+}
+
+.wish-visible .wish-next {
+    animation-delay: 1.5s;
+}
+
+/* =========================================
+   ANIMATION KEYFRAMES
+========================================= */
+
+@keyframes wishReveal {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes wishFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(2deg);
+    }
+}
+
+@keyframes wishGlow {
+    0%, 100% {
+        opacity: .45;
+        transform: scale(.95);
+    }
+
+    50% {
+        opacity: .85;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes wishHeart {
+    0% {
+        opacity: 0;
+        transform: translate3d(0, 0, 0) scale(.6);
+    }
+
+    20% {
+        opacity: .9;
+    }
+
+    60% {
+        opacity: .6;
+    }
+
+    100% {
+        opacity: 0;
+        transform:
+            translate3d(8px, -75px, 0)
+            rotate(12deg)
+            scale(1.15);
+    }
+}
+
+@keyframes wishSpark {
+    0%, 100% {
+        opacity: .15;
+        transform: translateY(5px);
+    }
+
+    50% {
+        opacity: .7;
+        transform: translateY(-8px);
+    }
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+    main .page-wishes .wish-inner {
+        max-width: 720px;
+    }
+
+    main .page-wishes .wish-heading {
+        font-size: clamp(32px, 6.5vw, 60px);
+    }
+
+    main .page-wishes .wish-message p {
+        font-size: clamp(15px, 2.5vw, 21px);
+    }
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 600px) {
+
+    main .page-wishes .wish-scene {
+        padding: 28px 24px 48px;
+    }
+
+    .wish-frame {
+        inset: 10px 10px 32px;
+    }
+
+    main .page-wishes .wish-inner {
+        width: 100%;
+        min-width: 0;
+        max-width: 440px;
+        gap: clamp(8px, 1.5svh, 12px);
+    }
+
+    main .page-wishes .wish-cats {
+        width: clamp(90px, 17svh, 135px);
+        margin-bottom: 5px;
+    }
+
+    main .page-wishes .wish-cats img {
+        border-radius: 16px;
+    }
+
+    main .page-wishes .wish-caption {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    main .page-wishes .wish-heading {
+        font-size: clamp(28px, 8.5vw, 44px);
+        line-height: 1.2;
+        max-width: 100%;
+    }
+
+    main .page-wishes .wish-heading em {
+        display: inline;
+    }
+
+    main .page-wishes .wish-message {
+        gap: 12px;
+    }
+
+    main .page-wishes .wish-message p {
+        font-size: clamp(14px, 4vw, 18px);
+        line-height: 1.5;
+    }
+
+    .wish-break {
+        display: none;
+    }
+
+    .wish-ornaments svg {
+        width: 22px;
+    }
+
+    .wish-ornaments svg:nth-child(1),
+    .wish-ornaments svg:nth-child(2) {
+        top: 3%;
+    }
+
+    .wish-ornaments svg:nth-child(3),
+    .wish-ornaments svg:nth-child(4) {
+        bottom: 6%;
+    }
+
+    main .page-wishes .wish-next {
+        min-height: 42px;
+        padding: 10px 24px;
+        font-size: 14px;
+        margin-top: 8px;
+    }
+}
+
+/* =========================================
+   SHORT DESKTOP / LAPTOP VIEWPORT
+========================================= */
+
+@media (max-height: 650px) {
+
+    main .page-wishes .wish-scene {
+        padding-block: 20px 40px;
+    }
+
+    main .page-wishes .wish-inner {
+        gap: 7px;
+    }
+
+    main .page-wishes .wish-cats {
+        width: clamp(75px, 18svh, 120px);
+        margin-bottom: 3px;
+    }
+
+    main .page-wishes .wish-heading {
+        font-size: clamp(
+            26px,
+            min(5.5vw, 8svh),
+            54px
+        );
+    }
+
+    main .page-wishes .wish-message {
+        gap: 8px;
+    }
+
+    main .page-wishes .wish-message p {
+        font-size: clamp(13px, 2.8svh, 19px);
+        line-height: 1.4;
+    }
+
+    main .page-wishes .wish-next {
+        min-height: 40px;
+        margin-top: 5px;
+        padding: 8px 24px;
+    }
+}
+
+/* =========================================
+   VERY SHORT VIEWPORT
+========================================= */
+
+@media (max-height: 520px) {
+
+    main .page-wishes .wish-scene {
+        padding-block: 14px 38px;
+    }
+
+    main .page-wishes .wish-cats {
+        width: 65px;
+    }
+
+    main .page-wishes .wish-cats img {
+        border-radius: 12px;
+    }
+
+    main .page-wishes .wish-inner {
+        gap: 5px;
+    }
+
+    main .page-wishes .wish-heading {
+        font-size: clamp(24px, 7svh, 38px);
+    }
+
+    main .page-wishes .wish-caption {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    main .page-wishes .wish-message {
+        gap: 5px;
+    }
+
+    main .page-wishes .wish-message p {
+        font-size: 13px;
+        line-height: 1.35;
+    }
+
+    .wish-divider {
+        margin: 2px auto;
+    }
+
+    main .page-wishes .wish-next {
+        min-height: 36px;
+        padding: 6px 20px;
+        margin-top: 4px;
+        font-size: 13px;
+    }
+}
+
+/* =========================================
+   REDUCED MOTION
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .wish-scene *,
+    .wish-scene *::before,
+    .wish-scene *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .wish-caption,
+    .wish-heading,
+    .wish-divider,
+    .wish-message p,
+    .wish-next {
+        opacity: 1 !important;
+        transform: none !important;
+    }
+
+    .wish-hearts {
+        display: none;
+    }
+}

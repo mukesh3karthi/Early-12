@@ -1,0 +1,573 @@
+/* Shared viewport and cinematic design. Loaded after section styles. */
+:root {
+    --gold: #e6bd83;
+    --rose: #f1b9cc;
+    --ink: #f9e9e4;
+    --pad: clamp(12px, 3svh, 30px)
+}
+
+html {
+    scroll-snap-type: y proximity;
+    scroll-behavior: smooth
+}
+
+body {
+    background: #181522;
+    color: var(--ink)
+}
+
+.page {
+    --bg: radial-gradient(ellipse at 50% 42%, #483044, #201a30 65%, #14121e);
+    min-height: 100svh;
+    padding: var(--pad) clamp(16px, 4vw, 60px) 40px;
+    justify-content: center;
+    isolation: isolate;
+    scroll-snap-align: start;
+    background: var(--bg);
+    border: 0;
+    color: var(--ink)
+}
+
+.page:before {
+    content: '';
+    position: absolute;
+    inset: 12px 12px 30px;
+    border: 1px solid #e6bd8340;
+    border-radius: 14px;
+    pointer-events: none;
+    z-index: -1
+}
+
+.page:after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background-image: radial-gradient(circle, #e6bd83aa 0 1px, transparent 2px), radial-gradient(circle, #f4c3d388 0 1px, transparent 2px);
+    background-size: 137px 113px, 211px 173px;
+    background-position: 22px 17px, 70px 53px;
+    opacity: .42
+}
+
+.page>.content {
+    width: 100%;
+    max-width: 1100px;
+    gap: clamp(4px, 1.2svh, 12px);
+    position: relative;
+    animation: rise .85s both
+}
+
+.page h1 {
+    font-size: clamp(28px, min(6vw, 8svh), 76px);
+    line-height: 1.12;
+    margin: 0;
+    color: inherit
+}
+
+.page h1.script {
+    font-size: clamp(38px, min(8vw, 10svh), 94px)
+}
+
+.page p {
+    margin: 0;
+    line-height: 1.55;
+    font-size: clamp(14px, 2.4svh, 19px)
+}
+
+.page small {
+    color: var(--gold);
+    letter-spacing: 2.5px
+}
+
+.page .chapter {
+    bottom: 10px;
+    color: var(--gold);
+    z-index: 10;
+    white-space: nowrap
+}
+
+.progress {
+    background: linear-gradient(90deg, #b97598, #f5d69c);
+    height: 3px;
+    box-shadow: 0 0 12px #e6bd83
+}
+
+.page .next {
+    margin: clamp(4px, 1.4svh, 14px) 0 0;
+    padding: clamp(8px, 1.5svh, 13px) 24px;
+    border: 1px solid #e6bd8388;
+    background: linear-gradient(135deg, #a05c80, #70415e);
+    color: #fff6ee;
+    box-shadow: 0 6px 24px #100a1d55;
+    transition: transform .3s, box-shadow .3s
+}
+
+.page .next:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 28px #e6bd8340
+}
+
+.page.page-blossom {
+    height: 100svh;
+    padding: 0
+}
+
+.page.page-blossom>.content {
+    position: absolute;
+    inset: 0;
+    max-width: none;
+    height: 100%;
+    animation: none
+}
+
+.eb-stage {
+    background: radial-gradient(ellipse at center, #493044, #211b34 65%, #121321);
+    color: #ffe7e9
+}
+
+.eb-message h1,
+.eb-message p {
+    color: #ffe4e8;
+    text-shadow: 0 2px 18px #1b1026
+}
+
+.eb-done .eb-message {
+    background: radial-gradient(ellipse, #25182bef 20%, #25182bcc 55%, transparent 76%)
+}
+
+.page.page-blossom>.chapter {
+    background: #241a30dd;
+    color: var(--gold)
+}
+
+.page-passcode {
+    --bg: radial-gradient(ellipse at center, #343452, #151727 75%)
+}
+
+.keypad {
+    grid-template-columns: repeat(3, clamp(40px, 7svh, 58px));
+    gap: clamp(5px, 1.4svh, 12px);
+    margin: 4px
+}
+
+.keypad button {
+    height: clamp(40px, 7svh, 58px);
+    background: #ffffff10;
+    color: #ffe7e9;
+    border: 1px solid #e6bd8355;
+    box-shadow: 0 5px 15px #0003;
+    transition: transform .2s, background .2s
+}
+
+.keypad button:hover {
+    background: #e6bd8333
+}
+
+.pin-dots {
+    color: var(--gold)
+}
+
+.page.page-wishes {
+    padding: 0;
+    --bg: radial-gradient(ellipse, #fff9ef, #f4d9df);
+    color: #854961
+}
+
+.page-wishes>.content {
+    width: 100%;
+    max-width: none;
+    animation: none;
+    gap: 0
+}
+
+.wish-scene {
+    min-height: 100svh
+}
+
+.page-wishes .chapter {
+    color: #99637b
+}
+
+.page-wishes:before,
+.page-wishes:after {
+    display: none
+}
+
+.page-wishes .wish-caption {
+    color: #99637b
+}
+
+.page-flame {
+    --bg: radial-gradient(ellipse at 50% 48%, #513326, #241b2d 42%, #10121e 78%)
+}
+
+.flame {
+    width: clamp(85px, 22svh, 155px);
+    height: clamp(85px, 22svh, 155px);
+    margin: clamp(8px, 3svh, 25px);
+    background: radial-gradient(#ffd99044, #2a1c2d);
+    border-color: #e6bd8377;
+    box-shadow: 0 0 70px #f8b34d44
+}
+
+.flame i {
+    filter: drop-shadow(0 0 18px #ffbd55)
+}
+
+.page-cake {
+    --bg: radial-gradient(ellipse at center, #fff7ee, #f0d3df);
+    color: #854961
+}
+
+.page-cake .chapter,
+.page-cake small {
+    color: #98617a
+}
+
+.page-cake .real-cake-stage {
+    width: min(100%, 680px, calc(49svh * 480 / 310))
+}
+
+.page-cake .real-cake-scene h1 {
+    font-size: clamp(28px, min(6vw, 7.5svh), 72px)
+}
+
+.page-memories {
+    --bg: radial-gradient(ellipse, #4b344b, #19192e 75%)
+}
+
+.photo-stack {
+    width: min(68vw, 240px, 32svh);
+    height: clamp(130px, 37svh, 300px);
+    margin: clamp(5px, 1.6svh, 16px)
+}
+
+.photo-card {
+    color: #87516a;
+    border-color: #fff2df;
+    box-shadow: 0 12px 30px #0006
+}
+
+.photo-nav button {
+    color: #f9e9e4;
+    background: #ffffff12;
+    border-color: #e6bd8366;
+    width: 36px;
+    height: 36px
+}
+
+.photo-nav {
+    gap: 18px
+}
+
+.page-lamp {
+    --bg: radial-gradient(ellipse at center, #36273d, #131421 75%)
+}
+
+.page-lamp>.content {
+    width: 100%;
+    max-width: none;
+    animation: none
+}
+
+.lamp-scene {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    min-height: 0;
+    padding: 0;
+    background: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    isolation: isolate
+}
+
+.lamp-wire {
+    position: relative;
+    top: auto;
+    height: clamp(20px, 12svh, 105px);
+    background: linear-gradient(#765c77, #d9b0bc);
+    flex: none
+}
+
+.lamp-face {
+    width: clamp(65px, 15svh, 120px);
+    height: clamp(65px, 15svh, 120px);
+    flex: none;
+    color: #75455e;
+    background: radial-gradient(circle at 30% 25%, #fbe5ec, #ba759c);
+    box-shadow: 0 0 38px #d890b344
+}
+
+.chain {
+    padding: 0 18px 8px;
+    flex: none
+}
+
+.chain span {
+    height: clamp(24px, 8svh, 65px);
+    border-color: #d8b1c6
+}
+
+.lamp-scene small {
+    white-space: nowrap;
+    font-size: clamp(9px, 1.7svh, 12px)
+}
+
+.lamp-scene.lit {
+    background: none
+}
+
+.lamp-scene:before {
+    content: '';
+    position: absolute;
+    inset: -20px -10px;
+    z-index: -1;
+    background: radial-gradient(ellipse, #ffc66b55, transparent 68%);
+    opacity: 0;
+    transition: opacity 1.2s
+}
+
+.lamp-scene.lit:before {
+    opacity: 1
+}
+
+.lit .lamp-face {
+    box-shadow: 0 0 65px 18px #ffe7a277
+}
+
+.lamp-scene h1 {
+    margin: 5px 0 0
+}
+
+.page-letter {
+    --bg: radial-gradient(ellipse, #4c3547, #201a2b 75%)
+}
+
+.envelope {
+    width: min(65vw, 240px);
+    height: clamp(80px, 21svh, 150px);
+    margin: clamp(8px, 2svh, 22px);
+    box-shadow: 0 15px 35px #0005
+}
+
+.letter-paper {
+    color: #75455e;
+    width: min(100%, 560px);
+    max-width: 560px;
+    padding: clamp(10px, 2.5svh, 24px);
+    max-height: 52svh;
+    overflow: auto;
+    overscroll-behavior: contain;
+    box-shadow: 0 15px 45px #0005
+}
+
+.letter-paper h2 {
+    margin: 0 0 6px;
+    font: 500 clamp(19px, 3.6svh, 28px) Georgia
+}
+
+.letter-paper small {
+    color: #98617a
+}
+
+.letter-paper p {
+    min-height: 0;
+    font: clamp(14px, 2.4svh, 18px)/1.55 Georgia;
+    white-space: pre-wrap;
+    max-width: none;
+    margin-top: 8px
+}
+
+.page-finale {
+    --bg: radial-gradient(ellipse, #49324c, #181729 70%)
+}
+
+.page-finale .final-flowers {
+    position: absolute;
+    inset: -15px 0;
+    opacity: .45;
+    z-index: -1;
+    mask-image: linear-gradient(#000, transparent 28%, transparent 72%, #000)
+}
+
+.page-finale p {
+    font-size: clamp(16px, 3svh, 23px);
+    line-height: 1.5
+}
+
+.page-finale h1 {
+    text-shadow: 0 0 30px #f1b9cc55
+}
+
+@media(max-height:520px) {
+    .page {
+        --pad: 8px;
+        padding-bottom: 30px
+    }
+
+    .page>.content {
+        gap: 4px
+    }
+
+    .page h1 {
+        font-size: clamp(24px, 7svh, 42px)
+    }
+
+    .page h1.script {
+        font-size: clamp(30px, 9svh, 52px)
+    }
+
+    .page p {
+        font-size: 13px
+    }
+
+    .page .next {
+        padding: 7px 18px;
+        margin-top: 4px
+    }
+
+    .page-passcode .content>svg {
+        max-height: 42px
+    }
+
+    .keypad {
+        grid-template-columns: repeat(3, 34px);
+        gap: 4px
+    }
+
+    .keypad button {
+        height: 34px
+    }
+
+    .pin-dots {
+        font-size: 18px
+    }
+
+    .page-cake .real-cake-stage {
+        width: min(100%, 680px, calc(42svh * 480 / 310))
+    }
+
+    .page-lamp .lamp-wire {
+        height: 5svh
+    }
+
+    .page-lamp .chain span {
+        height: 5svh
+    }
+
+    .page-wishes .wish-scene {
+        padding-block: 10px 34px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    html {
+        scroll-behavior: auto;
+        scroll-snap-type: none
+    }
+}
+
+/* Consistent midnight palette from the passcode screen. */
+:root {
+    --midnight: #151727;
+    --midnight-glow: #343452;
+    --unified-bg: radial-gradient(ellipse at center, var(--midnight-glow), var(--midnight) 75%)
+}
+
+body {
+    background: var(--midnight)
+}
+
+main .page,
+main .page.page-wishes,
+main .page.page-blossom {
+    --bg: var(--unified-bg);
+    background: var(--unified-bg);
+    color: var(--ink)
+}
+
+main .page .chapter,
+main .page small {
+    color: var(--gold)
+}
+
+main .eb-stage {
+    background: var(--unified-bg)
+}
+
+.eb-trigger {
+    top: 12%;
+    right: 16%
+}
+
+.eb-done .eb-trigger {
+    opacity: 0;
+    transition: opacity .6s
+}
+
+.eb-done .eb-message {
+    background: radial-gradient(ellipse, #151727f5 15%, #151727dc 50%, transparent 76%);
+    padding: clamp(20px, 5svh, 45px) 14px
+}
+
+.eb-done .eb-flower {
+    filter: brightness(.83)
+}
+
+.eb-message h1 {
+    font-size: clamp(34px, min(7vw, 10svh), 90px)
+}
+
+.page-wishes .wish-scene,
+.page-wishes .wish-heading,
+.page-wishes .wish-message p {
+    color: var(--ink)
+}
+
+.page-wishes .wish-heading em,
+.real-cake-scene h1 em {
+    color: var(--rose)
+}
+
+.page-wishes .wish-caption {
+    color: var(--gold)
+}
+
+.page-wishes .wish-cake-ring {
+    background: #ffffff0c;
+    border-color: #e6bd8388
+}
+
+.page-wishes .wish-frame {
+    border-color: #e6bd8366
+}
+
+.page-wishes .wish-next,
+.real-cake-scene .next {
+    background: linear-gradient(135deg, #a05c80, #70415e);
+    border-color: #e6bd8388;
+    color: #fff6ee
+}
+
+main .page .letter-paper small {
+    color: #98617a
+}
+
+.page-lamp .lamp-scene {
+    background: none
+}
+
+@media(max-width:600px) {
+    .eb-trigger {
+        top: 14%;
+        right: 12%
+    }
+
+    .eb-message h1 {
+        font-size: clamp(34px, 10vw, 65px)
+    }
+}
